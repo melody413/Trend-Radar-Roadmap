@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trend Analysis System - Development Workflow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .workflow-container {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .phase {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            border-left: 5px solid #3498db;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .phase:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .phase h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            display: flex;
+            align-items: center;
+        }
+
+        .phase-icon {
+            width: 30px;
+            height: 30px;
+            background: #3498db;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .component {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .component:hover {
+            border-color: #3498db;
+            background: #f8f9ff;
+        }
+
+        .component h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .component p {
+            color: #6c757d;
+            font-size: 0.9em;
+            line-height: 1.4;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tech-tag {
+            background: #3498db;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 500;
+        }
+
+        .data-flow {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+
+        .data-flow h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.6em;
+        }
+
+        .flow-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .flow-step {
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            flex: 1;
+            min-width: 150px;
+            backdrop-filter: blur(10px);
+        }
+
+        .flow-step h4 {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #fff;
+            margin: 0 10px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .metric-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .metric-label {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .implementation-notes {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .implementation-notes h4 {
+            color: #856404;
+            margin-bottom: 15px;
+        }
+
+        .implementation-notes ul {
+            color: #856404;
+            padding-left: 20px;
+        }
+
+        .implementation-notes li {
+            margin-bottom: 8px;
+        }
+
+        /* Detailed Solutions Styles */
+        .problem-section {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .problem-section h2 {
+            color: #856404;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .key-questions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .question-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .question-card p {
+            color: #6c757d;
+            font-size: 0.95em;
+        }
+
+        .solution-section {
+            margin-bottom: 50px;
+        }
+
+        .solution-header {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px 12px 0 0;
+            margin-bottom: 0;
+        }
+
+        .solution-header h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .solution-content {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 0 0 12px 12px;
+            border: 2px solid #3498db;
+            border-top: none;
+        }
+
+        .algorithm-box {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+
+        .algorithm-box h4 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .implementation-steps {
+            background: #e8f5e8;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .implementation-steps h4 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .step {
+            background: white;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #28a745;
+        }
+
+        .step h5 {
+            color: #155724;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .formula-box {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .formula {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+
+        .use-case {
+            background: #fff;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        .use-case h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .use-case .input {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+
+        .use-case .output {
+            background: #f3e5f5;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .warning-box p {
+            color: #856404;
+        }
+
+        @media (max-width: 768px) {
+            .workflow-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .flow-steps {
+                flex-direction: column;
+            }
+            
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Trend Analysis System</h1>
+            <p>Development Workflow & Implementation Guide</p>
+        </div>
+
+        <div class="workflow-container">
+            <!-- Phase 1: Data Collection & Ingestion -->
+            <div class="phase">
+                <h3><span class="phase-icon">1</span>Data Collection & Ingestion</h3>
+                
+                <div class="component">
+                    <h4>📊 Data Sources</h4>
+                    <p>Multi-source data aggregation for comprehensive trend analysis</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">News APIs</span>
+                        <span class="tech-tag">Social Media APIs</span>
+                        <span class="tech-tag">Search APIs</span>
+                        <span class="tech-tag">Event Calendars</span>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>🔄 Real-time Ingestion</h4>
+                    <p>Stream processing for live data updates and trend detection</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Apache Kafka</span>
+                        <span class="tech-tag">Redis Streams</span>
+                        <span class="tech-tag">WebSocket</span>
+                        <span class="tech-tag">Server-Sent Events</span>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>🗄️ Data Storage</h4>
+                    <p>Scalable storage for historical and real-time data</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">InfluxDB</span>
+                        <span class="tech-tag">Elasticsearch</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 2: Data Processing & Analysis -->
+            <div class="phase">
+                <h3><span class="phase-icon">2</span>Data Processing & Analysis</h3>
+                
+                <div class="component">
+                    <h4>🧠 Trend Detection</h4>
+                    <p>Machine learning models for identifying trending patterns</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">scikit-learn</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">PyTorch</span>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>📈 Velocity Calculation</h4>
+                    <p>Mathematical models for trend velocity and momentum</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">NumPy</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">SciPy</span>
+                        <span class="tech-tag">Statsmodels</span>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>🎯 Sentiment Analysis</h4>
+                    <p>NLP processing for sentiment and context understanding</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">spaCy</span>
+                        <span class="tech-tag">NLTK</span>
+                        <span class="tech-tag">Transformers</span>
+                        <span class="tech-tag">BERT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 3: Scoring & Prediction -->
+            <div class="phase">
+                <h3><span class="phase-icon">3</span>Scoring & Prediction</h3>
+                
+                <div class="component">
+                    <h4>📊 Trend Score (0-100)</h4>
+                    <p>Weighted algorithm combining multiple factors</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Custom Algorithm</span>
+                        <span class="tech-tag">Weighted Scoring</span>
+                        <span class="tech-tag">Normalization</span>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>⏰ Timing Prediction</h4>
+                    <p>Half-life calculation and optimal timing windows</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Exponential Decay</span>
+                        <span class="tech-tag">Event Detection</span>
+                        <span class="tech-tag">Time Series</span>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>🛡️ Trust Score (0-100)</h4>
+                    <p>Confidence assessment based on data quality and independence</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Quality Metrics</span>
+                        <span class="tech-tag">Independence Check</span>
+                        <span class="tech-tag">Recency Weight</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phase 4: API & Frontend -->
+            <div class="phase">
+                <h3><span class="phase-icon">4</span>API & Frontend</h3>
+                
+                <div class="component">
+                    <h4>🔌 REST API</h4>
+                    <p>RESTful endpoints for trend analysis requests</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">Django REST</span>
+                        <span class="tech-tag">Flask</span>
+                        <span class="tech-tag">Node.js</span>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>📱 Web Interface</h4>
+                    <p>Interactive dashboard for trend analysis and visualization</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Vue.js</span>
+                        <span class="tech-tag">D3.js</span>
+                        <span class="tech-tag">Chart.js</span>
+                    </div>
+                </div>
+
+                <div class="component">
+                    <h4>📊 Visualization</h4>
+                    <p>Interactive charts and trend visualizations</p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Plotly</span>
+                        <span class="tech-tag">Recharts</span>
+                        <span class="tech-tag">Observable</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Flow Section -->
+        <div class="data-flow">
+            <h3>🔄 Data Flow Architecture</h3>
+            <div class="flow-steps">
+                <div class="flow-step">
+                    <h4>Input</h4>
+                    <p>Topic + Description + Geography + Time Horizon</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="flow-step">
+                    <h4>Data Collection</h4>
+                    <p>Multi-source aggregation (News, Social, Search, Events)</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="flow-step">
+                    <h4>Processing</h4>
+                    <p>ML Analysis + Sentiment + Velocity Calculation</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="flow-step">
+                    <h4>Scoring</h4>
+                    <p>Trend Score + Trust Score + Timing Prediction</p>
+                </div>
+                <div class="arrow">→</div>
+                <div class="flow-step">
+                    <h4>Output</h4>
+                    <p>Recommendation + Evidence + Explainability</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">0-100</div>
+                <div class="metric-label">Trend Score Range</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">4</div>
+                <div class="metric-label">Timing Sensitivity Levels</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">5-8</div>
+                <div class="metric-label">Evidence Snippets</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">72h</div>
+                <div class="metric-label">Typical Response Time</div>
+            </div>
+        </div>
+
+        <!-- Implementation Notes -->
+        <div class="implementation-notes">
+            <h4>🔧 Implementation Considerations</h4>
+            <ul>
+                <li><strong>Scalability:</strong> Design for horizontal scaling with microservices architecture</li>
+                <li><strong>Real-time Processing:</strong> Implement streaming data processing for live updates</li>
+                <li><strong>Data Quality:</strong> Implement robust data validation and cleaning pipelines</li>
+                <li><strong>API Rate Limits:</strong> Handle external API rate limits with queuing and caching</li>
+                <li><strong>Geographic Filtering:</strong> Implement location-based data filtering and analysis</li>
+                <li><strong>Explainability:</strong> Build transparent scoring algorithms with clear factor contributions</li>
+                <li><strong>Performance:</strong> Optimize for sub-second response times with caching strategies</li>
+                <li><strong>Monitoring:</strong> Implement comprehensive logging and monitoring for system health</li>
+            </ul>
+        </div>
+
+        <!-- Detailed Solutions Section -->
+        <div class="problem-section">
+            <h2>🚨 Core Problem Analysis</h2>
+            <p style="font-size: 1.1em; margin-bottom: 30px; color: #856404;">
+                Clients waste time debating whether a topic is "hot" enough to communicate about, and they often miss the right timing window. They need an explainable, evidence-based way to judge if a topic is trending, how long it will stay relevant, and whether it fits their brand's context and risk profile.
+            </p>
+
+            <div class="key-questions">
+                <div class="question-card">
+                    <h3>1. How to define "trend"?</h3>
+                    <p>Multi-dimensional scoring combining velocity, volume, sentiment, and contextual relevance across multiple data sources.</p>
+                </div>
+                <div class="question-card">
+                    <h3>2. How to measure "trend"?</h3>
+                    <p>Quantitative metrics including growth rate, momentum, saturation levels, and cross-platform consistency.</p>
+                </div>
+                <div class="question-card">
+                    <h3>3. How to predict trendline?</h3>
+                    <p>Time series analysis with exponential decay models, event detection, and half-life calculations.</p>
+                </div>
+                <div class="question-card">
+                    <h3>4. How to calculate Trust Score?</h3>
+                    <p>Data quality assessment based on source independence, recency, sample size, and model accuracy.</p>
+                </div>
+                <div class="question-card">
+                    <h3>5. How to provide Recommendations?</h3>
+                    <p>AI-powered timing suggestions with optimal angles, risk assessment, and contextual fit analysis.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solution 1: Trend Definition -->
+        <div class="solution-section" id="solution-1">
+            <div class="solution-header">
+                <h2>📊 Solution 1: Trend Definition Algorithm</h2>
+                <p>Multi-dimensional scoring system that quantifies trend strength</p>
+            </div>
+            <div class="solution-content">
+                <h3>Core Algorithm</h3>
+                <div class="algorithm-box">
+                    <h4>Trend Score = Σ(Weight_i × Factor_i) × Context_Multiplier</h4>
+                    <p>Where factors include:</p>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li>Velocity (40%): Growth rate over time windows</li>
+                        <li>Volume (25%): Absolute mention counts and reach</li>
+                        <li>Sentiment (15%): Positive sentiment momentum</li>
+                        <li>Diversity (10%): Cross-platform presence</li>
+                        <li>Novelty (10%): Freshness and uniqueness</li>
+                    </ul>
+                </div>
+
+                <h3>Detailed Implementation</h3>
+                <div class="code-block">
+# Trend Definition Algorithm
+def calculate_trend_score(topic_data, time_window=7):
+    """
+    Calculate comprehensive trend score (0-100)
+    """
+    # 1. Velocity Calculation
+    velocity = calculate_velocity(topic_data, time_window)
+    
+    # 2. Volume Assessment
+    volume = calculate_volume_score(topic_data)
+    
+    # 3. Sentiment Momentum
+    sentiment = calculate_sentiment_momentum(topic_data)
+    
+    # 4. Platform Diversity
+    diversity = calculate_platform_diversity(topic_data)
+    
+    # 5. Novelty Factor
+    novelty = calculate_novelty_score(topic_data)
+    
+    # Weighted combination
+    weights = {
+        'velocity': 0.40,
+        'volume': 0.25,
+        'sentiment': 0.15,
+        'diversity': 0.10,
+        'novelty': 0.10
+    }
+    
+    base_score = (
+        weights['velocity'] * velocity +
+        weights['volume'] * volume +
+        weights['sentiment'] * sentiment +
+        weights['diversity'] * diversity +
+        weights['novelty'] * novelty
+    )
+    
+    # Context multiplier (geography, industry, etc.)
+    context_multiplier = get_context_multiplier(topic_data)
+    
+    return min(100, base_score * context_multiplier)
+                </div>
+
+                <div class="implementation-steps">
+                    <h4>Implementation Steps</h4>
+                    <div class="step">
+                        <h5>Step 1: Data Collection</h5>
+                        <p>Aggregate data from news, social media, search, and events</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">NewsAPI</span>
+                            <span class="tech-tag">Twitter API</span>
+                            <span class="tech-tag">Google Trends</span>
+                            <span class="tech-tag">Event APIs</span>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <h5>Step 2: Data Processing</h5>
+                        <p>Clean, normalize, and deduplicate data across sources</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">Pandas</span>
+                            <span class="tech-tag">NumPy</span>
+                            <span class="tech-tag">spaCy</span>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <h5>Step 3: Factor Calculation</h5>
+                        <p>Calculate individual trend factors with proper weighting</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">scikit-learn</span>
+                            <span class="tech-tag">SciPy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Solution 2: Trend Measurement -->
+        <div class="solution-section" id="solution-2">
+            <div class="solution-header">
+                <h2>📈 Solution 2: Trend Measurement System</h2>
+                <p>Quantitative metrics for accurate trend assessment</p>
+            </div>
+            <div class="solution-content">
+                <h3>Key Metrics</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">Velocity</div>
+                        <div class="metric-label">Growth rate over time</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">Momentum</div>
+                        <div class="metric-label">Acceleration of growth</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">Saturation</div>
+                        <div class="metric-label">Market penetration level</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">Consistency</div>
+                        <div class="metric-label">Cross-platform alignment</div>
+                    </div>
+                </div>
+
+                <h3>Velocity Calculation</h3>
+                <div class="formula-box">
+                    <h4>Velocity Formula</h4>
+                    <div class="formula">
+                        V = (Current_Volume - Previous_Volume) / Previous_Volume × 100
+                    </div>
+                    <p>Weighted by recency and source credibility</p>
+                </div>
+
+                <div class="code-block">
+# Velocity Calculation
+def calculate_velocity(data, time_windows=[1, 3, 7, 14]):
+    """
+    Calculate velocity across multiple time windows
+    """
+    velocities = {}
+    
+    for window in time_windows:
+        current = data[f'volume_{window}d']
+        previous = data[f'volume_{window*2}d']
+        
+        if previous > 0:
+            velocity = ((current - previous) / previous) * 100
+            # Weight by recency (more recent = higher weight)
+            weight = 1 / window
+            velocities[f'velocity_{window}d'] = velocity * weight
+    
+    # Return weighted average
+    return sum(velocities.values()) / len(velocities)
+
+# Momentum Calculation
+def calculate_momentum(velocity_data):
+    """
+    Calculate acceleration of growth
+    """
+    if len(velocity_data) < 2:
+        return 0
+    
+    # Calculate second derivative
+    momentum = velocity_data[-1] - velocity_data[-2]
+    return momentum
+                </div>
+            </div>
+        </div>
+
+        <!-- Solution 3: Trendline Prediction -->
+        <div class="solution-section" id="solution-3">
+            <div class="solution-header">
+                <h2>🔮 Solution 3: Trendline Prediction System</h2>
+                <p>Time series analysis for trend duration and peak prediction</p>
+            </div>
+            <div class="solution-content">
+                <h3>Half-Life Calculation</h3>
+                <div class="formula-box">
+                    <h4>Exponential Decay Model</h4>
+                    <div class="formula">
+                        N(t) = N₀ × e^(-λt)
+                    </div>
+                    <p>Where λ = decay constant, t = time, N₀ = initial value</p>
+                </div>
+
+                <div class="code-block">
+# Trendline Prediction
+def predict_trendline(historical_data, forecast_days=14):
+    """
+    Predict future trend behavior using exponential decay
+    """
+    from scipy.optimize import curve_fit
+    import numpy as np
+    
+    def exponential_decay(t, N0, decay_rate):
+        return N0 * np.exp(-decay_rate * t)
+    
+    # Prepare data
+    time_points = np.arange(len(historical_data))
+    values = np.array(historical_data)
+    
+    # Fit exponential decay model
+    try:
+        popt, pcov = curve_fit(exponential_decay, time_points, values)
+        N0, decay_rate = popt
+        
+        # Calculate half-life
+        half_life = np.log(2) / decay_rate
+        
+        # Generate forecast
+        future_time = np.arange(len(historical_data), 
+                               len(historical_data) + forecast_days)
+        forecast = exponential_decay(future_time, N0, decay_rate)
+        
+        return {
+            'half_life': half_life,
+            'forecast': forecast,
+            'decay_rate': decay_rate,
+            'confidence': calculate_confidence(pcov)
+        }
+    except:
+        return None
+
+def calculate_timing_sensitivity(half_life):
+    """
+    Categorize timing sensitivity based on half-life
+    """
+    if half_life <= 7:
+        return "Fast"
+    elif half_life <= 21:
+        return "Medium"
+    elif half_life <= 60:
+        return "Slow"
+    else:
+        return "Timeless"
+                </div>
+            </div>
+        </div>
+
+        <!-- Solution 4: Trust Score -->
+        <div class="solution-section" id="solution-4">
+            <div class="solution-header">
+                <h2>🛡️ Solution 4: Trust Score Calculation</h2>
+                <p>Data quality and reliability assessment system</p>
+            </div>
+            <div class="solution-content">
+                <h3>Trust Score Components</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">Quality</div>
+                        <div class="metric-label">Data source reliability</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">Independence</div>
+                        <div class="metric-label">Source diversity & uniqueness</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">Recency</div>
+                        <div class="metric-label">Data freshness factor</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">Sample Size</div>
+                        <div class="metric-label">Statistical significance</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+# Trust Score Calculation
+def calculate_trust_score(data_sources, analysis_results):
+    """
+    Calculate trust score (0-100) based on data quality
+    """
+    trust_factors = {}
+    
+    # 1. Source Quality (30%)
+    trust_factors['quality'] = calculate_source_quality(data_sources)
+    
+    # 2. Independence (25%)
+    trust_factors['independence'] = calculate_source_independence(data_sources)
+    
+    # 3. Recency (20%)
+    trust_factors['recency'] = calculate_data_recency(data_sources)
+    
+    # 4. Sample Size (15%)
+    trust_factors['sample_size'] = calculate_sample_adequacy(data_sources)
+    
+    # 5. Model Accuracy (10%)
+    trust_factors['model_accuracy'] = calculate_model_accuracy(analysis_results)
+    
+    # Weighted combination
+    weights = {
+        'quality': 0.30,
+        'independence': 0.25,
+        'recency': 0.20,
+        'sample_size': 0.15,
+        'model_accuracy': 0.10
+    }
+    
+    trust_score = sum(weights[factor] * trust_factors[factor] 
+                     for factor in trust_factors)
+    
+    return min(100, max(0, trust_score))
+                </div>
+            </div>
+        </div>
+
+        <!-- Solution 5: Recommendations -->
+        <div class="solution-section" id="solution-5">
+            <div class="solution-header">
+                <h2>💡 Solution 5: Recommendation System</h2>
+                <p>AI-powered timing and angle suggestions</p>
+            </div>
+            <div class="solution-content">
+                <h3>Recommendation Engine</h3>
+                <div class="code-block">
+# Recommendation System
+def generate_recommendations(trend_analysis, brand_context, risk_profile):
+    """
+    Generate actionable recommendations based on trend analysis
+    """
+    recommendations = {
+        'action': 'publish',  # or 'hold'
+        'timing': None,
+        'angles': [],
+        'caveats': [],
+        'confidence': 0
+    }
+    
+    # Analyze trend strength
+    trend_score = trend_analysis['trend_score']
+    timing_sensitivity = trend_analysis['timing_sensitivity']
+    impact_window = trend_analysis['impact_window']
+    
+    # Determine action
+    if trend_score >= 70:
+        recommendations['action'] = 'publish'
+    elif trend_score >= 50:
+        recommendations['action'] = 'prepare'
+    else:
+        recommendations['action'] = 'hold'
+    
+    # Calculate optimal timing
+    if recommendations['action'] in ['publish', 'prepare']:
+        recommendations['timing'] = calculate_optimal_timing(
+            impact_window, timing_sensitivity, brand_context
+        )
+    
+    # Generate angles
+    recommendations['angles'] = generate_content_angles(
+        trend_analysis, brand_context
+    )
+    
+    # Identify risks and caveats
+    recommendations['caveats'] = identify_risks(
+        trend_analysis, brand_context, risk_profile
+    )
+    
+    # Calculate confidence
+    recommendations['confidence'] = calculate_recommendation_confidence(
+        trend_analysis, brand_context
+    )
+    
+    return recommendations
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-world Use Cases -->
+        <div class="solution-section">
+            <div class="solution-header">
+                <h2>🌍 Real-world Use Cases</h2>
+                <p>Practical examples of the system in action</p>
+            </div>
+            <div class="solution-content">
+                <div class="use-case">
+                    <h4>Use Case 1: Church - Women's World Cup "Team Spirit"</h4>
+                    <div class="input">
+                        <strong>Input:</strong> Topic="Women's World Cup team spirit", Geo=DE/AT, Horizon=2 weeks
+                    </div>
+                    <div class="output">
+                        <strong>Output:</strong> Trend Score: 78/100, Timing: Fast (5 days), Recommendation: "Publish within 72 hours; angle: community & inclusion"
+                    </div>
+                    <p><strong>Key Factors:</strong> +95% WoW rise in sports coverage, T-48h to opening match, high engagement on team unity hashtags</p>
+                </div>
+
+                <div class="use-case">
+                    <h4>Use Case 2: Siemens - EU Green Hydrogen Subsidies</h4>
+                    <div class="input">
+                        <strong>Input:</strong> Topic="EU green hydrogen subsidies", Geo=EU, Horizon=6 weeks
+                    </div>
+                    <div class="output">
+                        <strong>Output:</strong> Trend Score: 66/100, Timing: Medium (21 days), Recommendation: "Prepare leadership POV; publish 3-5 days before vote"
+                    </div>
+                    <p><strong>Key Factors:</strong> +44% WoW policy coverage, committee session in 13 days, expert-focused discourse</p>
+                </div>
+
+                <div class="use-case">
+                    <h4>Use Case 3: Church - International Day of Volunteers</h4>
+                    <div class="input">
+                        <strong>Input:</strong> Topic="International Day of Volunteers", Geo=Global, Horizon=1 month
+                    </div>
+                    <div class="output">
+                        <strong>Output:</strong> Trend Score: 59/100, Timing: Slow (35 days), Recommendation: "Start tease one week prior; peak message on the day"
+                    </div>
+                    <p><strong>Key Factors:</strong> Predictable annual event, community-focused content, long-tail engagement potential</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Architecture -->
+        <div class="solution-section">
+            <div class="solution-header">
+                <h2>🏗️ Technical Architecture</h2>
+                <p>System design and implementation architecture</p>
+            </div>
+            <div class="solution-content">
+                <h3>System Components</h3>
+                <div class="code-block">
+# System Architecture Overview
+class TrendAnalysisSystem:
+    def __init__(self):
+        self.data_collector = DataCollector()
+        self.trend_analyzer = TrendAnalyzer()
+        self.predictor = TrendPredictor()
+        self.trust_calculator = TrustCalculator()
+        self.recommendation_engine = RecommendationEngine()
+    
+    def analyze_topic(self, topic, description=None, geography=None, time_horizon=None):
+        """
+        Main analysis pipeline
+        """
+        # 1. Collect data
+        raw_data = self.data_collector.collect(topic, geography)
+        
+        # 2. Analyze trend
+        trend_analysis = self.trend_analyzer.analyze(raw_data)
+        
+        # 3. Predict trendline
+        prediction = self.predictor.predict(trend_analysis)
+        
+        # 4. Calculate trust score
+        trust_score = self.trust_calculator.calculate(raw_data, trend_analysis)
+        
+        # 5. Generate recommendations
+        recommendations = self.recommendation_engine.generate(
+            trend_analysis, prediction, trust_score
+        )
+        
+        return {
+            'trend_score': trend_analysis['score'],
+            'timing_sensitivity': prediction['sensitivity'],
+            'impact_window': prediction['window'],
+            'recommendation': recommendations,
+            'evidence': trend_analysis['evidence'],
+            'trust_score': trust_score,
+            'reasoning': self.generate_reasoning(trend_analysis, prediction)
+        }
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Implementation Considerations</h4>
+                    <p><strong>Scalability:</strong> Design for horizontal scaling with microservices architecture. Use containerization (Docker) and orchestration (Kubernetes) for deployment.</p>
+                    <p><strong>Performance:</strong> Implement caching strategies (Redis) and database optimization for sub-second response times.</p>
+                    <p><strong>Reliability:</strong> Build fault tolerance with circuit breakers, retry mechanisms, and graceful degradation.</p>
+                    <p><strong>Security:</strong> Implement API authentication, rate limiting, and data encryption for sensitive information.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add interactive functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const components = document.querySelectorAll('.component');
+            
+            components.forEach(component => {
+                component.addEventListener('click', function() {
+                    // Add click animation
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+
+            // Add hover effects for flow steps
+            const flowSteps = document.querySelectorAll('.flow-step');
+            flowSteps.forEach(step => {
+                step.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05)';
+                    this.style.background = 'rgba(255,255,255,0.3)';
+                });
+                
+                step.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                    this.style.background = 'rgba(255,255,255,0.2)';
+                });
+            });
+
+            // Add interactive functionality for detailed solutions
+            const codeBlocks = document.querySelectorAll('.code-block');
+            codeBlocks.forEach(block => {
+                block.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 150);
+                });
+            });
+
+            // Add hover effects to metric cards
+            const metricCards = document.querySelectorAll('.metric-card');
+            metricCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.15)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+                });
+            });
+
+            // Add expand/collapse for implementation steps
+            const steps = document.querySelectorAll('.step');
+            steps.forEach(step => {
+                step.addEventListener('click', function() {
+                    this.style.backgroundColor = this.style.backgroundColor === 'rgb(240, 248, 255)' ? '' : '#f0f8ff';
+                });
+            });
+
+            // Add smooth scrolling for navigation
+            const questionCards = document.querySelectorAll('.question-card');
+            questionCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const questionNumber = this.querySelector('h3').textContent.split('.')[0];
+                    const solutionId = `solution-${questionNumber}`;
+                    const solutionElement = document.getElementById(solutionId);
+                    if (solutionElement) {
+                        solutionElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
